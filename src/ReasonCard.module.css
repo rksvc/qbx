@@ -1,6 +1,11 @@
 .reason-card {
+	--c: light-dark(var(--c-light), var(--c-dark));
 	padding: 9px 12px;
-	background: linear-gradient(180deg, color-mix(in srgb, var(--c) 6%, #fff), #fff 60%);
+	background: linear-gradient(
+		180deg,
+		color-mix(in srgb, var(--c) 6%, var(--card)),
+		var(--card) 60%
+	);
 	border: 1px solid color-mix(in srgb, var(--c) 20%, var(--line));
 	border-radius: var(--border-radius);
 	box-shadow: var(--shadow-card);

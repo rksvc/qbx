@@ -8,12 +8,13 @@ export default function LogRow({
 }: {
   log: Log
 }) {
-  const { color, name, explanation } = reasons[type] ?? {
-    color: 'var(--muted)',
+  const { color, darkColor, name, explanation } = reasons[type] ?? {
+    color: '#5f6f66',
+    darkColor: '#94a69c',
     name: 'Clear blacklist',
   }
   return (
-    <tr style={{ '--c': color }}>
+    <tr class={styles.row} style={{ '--c-light': color, '--c-dark': darkColor }}>
       <td class={styles.tdTime}>{new Date(date).toLocaleTimeString()}</td>
       <td>
         <span class={styles.reasonLabel} title={explanation}>

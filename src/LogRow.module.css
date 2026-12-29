@@ -1,3 +1,7 @@
+.row {
+	--c: light-dark(var(--c-light), var(--c-dark));
+}
+
 .td-time {
 	color: var(--ink);
 	font-family: var(--font-mono);
@@ -10,7 +14,7 @@
 	align-items: center;
 	gap: 6px;
 	font-weight: 600;
-	color: color-mix(in srgb, var(--c) 80%, black);
+	color: color-mix(in srgb, var(--c) 80%, light-dark(black, white));
 	&::before {
 		content: "";
 		width: 6px;

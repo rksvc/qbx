@@ -24,20 +24,20 @@
 		height: 7px;
 		border-radius: 50%;
 		background: var(--green);
-		box-shadow: 0 0 0 3px rgba(31, 138, 91, 0.16);
+		box-shadow: 0 0 0 3px var(--green-ring);
 	}
 	span:last-child {
-		color: #42654f;
+		color: var(--green-ink);
 	}
 	&.is-off {
 		color: var(--red);
-		background: #fbeceb;
+		background: var(--red-bg);
 		.status-dot {
-			background: #c9554a;
-			box-shadow: 0 0 0 3px rgba(201, 85, 74, 0.16);
+			background: var(--red);
+			box-shadow: 0 0 0 3px var(--red-ring);
 		}
 		span:last-child {
-			color: #86554f;
+			color: var(--red-ink);
 		}
 	}
 }
@@ -66,6 +66,6 @@
 		font-family: var(--font-mono);
 	}
 	.is-muted {
-		color: #6f514d;
+		color: var(--warm-muted);
 	}
 }

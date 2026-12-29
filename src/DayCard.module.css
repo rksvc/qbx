@@ -37,11 +37,11 @@ table {
 	width: 100%;
 	border-spacing: 0;
 	tr:hover {
-		background: rgb(from var(--bg) r g b / 0.6);
+		background: var(--row-hover);
 	}
 	th {
 		padding: 6px 10px;
-		background: rgb(from var(--bg) r g b / 0.7);
+		background: var(--table-head);
 		text-align: left;
 		font-size: 12.5px;
 		font-weight: 500;

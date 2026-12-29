@@ -3,7 +3,7 @@ import { formatNumber, reasons } from './utils'
 import styles from './ReasonCard.module.css'
 
 export default function ReasonCard({
-  reason: { name, color, explanation },
+  reason: { name, color, darkColor, explanation },
   session,
   all,
 }: {
@@ -12,7 +12,7 @@ export default function ReasonCard({
   all?: number
 }) {
   return (
-    <article class={styles.reasonCard} style={{ '--c': color }}>
+    <article class={styles.reasonCard} style={{ '--c-light': color, '--c-dark': darkColor }}>
       <div class={styles.reasonTop}>
         <span class={styles.reasonDot} aria-hidden="true" />
         <h3 class={styles.reasonName} title={explanation}>

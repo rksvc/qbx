@@ -1,39 +1,65 @@
 export const reasons = [
   null,
-  { name: 'Blocked subnet', color: '#DE394B', explanation: 'Ban peers in banned subnets' },
-  { name: 'Weird client', color: '#C46103', explanation: 'Ban peers with weird client names' },
+  {
+    name: 'Blocked subnet',
+    color: '#DE394B',
+    darkColor: '#FF7076',
+    explanation: 'Ban peers in banned subnets',
+  },
+  {
+    name: 'Weird client',
+    color: '#C46103',
+    darkColor: '#F97E0F',
+    explanation: 'Ban peers with weird client names',
+  },
   {
     name: 'Leecher client',
     color: '#A17904',
+    darkColor: '#CE9C09',
     explanation: 'Ban peers with well-known leecher client names',
   },
   {
     name: 'Obsolete client',
     color: '#859705',
+    darkColor: '#9CB10A',
     explanation: 'Ban peers with obsolete client names',
   },
   {
     name: 'Upload > total size',
     color: '#079A4A',
+    darkColor: '#2CC366',
     explanation: 'Ban peers with uploaded data more than torrent total size',
   },
   {
     name: 'No progress',
     color: '#08877A',
+    darkColor: '#05B0A0',
     explanation: 'Ban peers with uploaded data exceeding 10 MB and no progress',
   },
-  { name: 'Shrunk progress', color: '#0D9CB8', explanation: 'Ban peers with shrunk progress' },
+  {
+    name: 'Shrunk progress',
+    color: '#0D9CB8',
+    darkColor: '#0CC5E7',
+    explanation: 'Ban peers with shrunk progress',
+  },
   {
     name: 'Upload > progress',
     color: '#0784DD',
+    darkColor: '#4DAAFF',
     explanation: 'Ban peers with uploaded data more than increased progress',
   },
   {
     name: 'Subnet bans > 4',
     color: '#7268F2',
+    darkColor: '#9797FE',
     explanation: 'Ban subnets with more than 4 banned peers',
   },
-  { name: 'Subnet peers > 4', color: '#AB51D1', explanation: 'Ban subnets with more than 4 peers' },
+  {
+    name: 'Subnet peers > 4',
+    color: '#AB51D1',
+    darkColor: '#CE7DF1',
+    explanation: 'Ban subnets with more than 4 peers',
+  },
 ]
 
 export async function xfetch<T = unknown>(url: string): Promise<T> {

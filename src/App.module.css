@@ -57,6 +57,7 @@
 			border: 1px solid var(--line);
 			border-radius: 9px;
 			color: var(--ink);
+			background-color: var(--card);
 			appearance: none;
 			padding: 0 32px 0 11px;
 			cursor: pointer;
@@ -69,7 +70,7 @@
 			&:focus {
 				outline: none;
 				border-color: var(--green);
-				box-shadow: 0 0 0 3px rgba(44, 107, 78, 0.12);
+				box-shadow: 0 0 0 3px var(--focus-ring);
 			}
 		}
 	}
@@ -104,6 +105,12 @@
 @keyframes spin {
 	to {
 		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-color-scheme: dark) {
+	.section .section-head select {
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394A69C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 	}
 }
 
