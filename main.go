@@ -56,11 +56,13 @@ var (
 var (
 	conf, addr, username, password, webui string
 
-	mu     sync.Mutex
-	apiVer struct {
-		Version   string `json:"version"`
-		Supported bool   `json:"supported"`
+	mu sync.Mutex
+	qb struct {
+		version     string
+		supported   bool
+		runningTime time.Time
 	}
+	startupTime = time.Now()
 )
 
 func init() {
@@ -91,7 +93,7 @@ func init() {
 	go func() {
 		e := echo.New()
 		e.Use(middleware.Gzip())
-		e.GET("/api/apiVersion", handleAPIVersion)
+		e.GET("/api/status", handleStatus)
 		e.GET("/api/stats", handleStats)
 		e.GET("/api/logs", handleLogs)
 		e.StaticFS("/", echo.MustSubFS(dist, "dist"))

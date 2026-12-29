@@ -1,0 +1,114 @@
+.shell {
+	padding: 20px;
+	margin-inline: auto;
+	max-width: 1420px;
+}
+
+.page-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 10px 20px;
+	.page-title {
+		font-size: 24px;
+		white-space: nowrap;
+	}
+}
+
+.section {
+	margin-top: 18px;
+	.section-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 8px 18px;
+		margin-bottom: 9px;
+		.section-title {
+			font-size: 17.5px;
+		}
+		.totals {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			font-size: 13.5px;
+			color: var(--muted);
+			span {
+				display: inline-flex;
+				align-items: baseline;
+				gap: 5px;
+				white-space: nowrap;
+				b {
+					font-size: 17px;
+					color: var(--ink);
+				}
+			}
+			i {
+				width: 1px;
+				height: 16px;
+				background: var(--line);
+			}
+		}
+		select {
+			font: inherit;
+			font-size: 13.5px;
+			height: 2.5em;
+			border: 1px solid var(--line);
+			border-radius: 9px;
+			color: var(--ink);
+			appearance: none;
+			padding: 0 32px 0 11px;
+			cursor: pointer;
+			background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235B6D62' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+			background-repeat: no-repeat;
+			background-position: right 10px center;
+			transition:
+				border-color 0.15s,
+				box-shadow 0.15s;
+			&:focus {
+				outline: none;
+				border-color: var(--green);
+				box-shadow: 0 0 0 3px rgba(44, 107, 78, 0.12);
+			}
+		}
+	}
+
+	.reason-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+		gap: 8px;
+	}
+
+	.empty {
+		padding: 30px 16px;
+		background: var(--card);
+		border: 1px solid var(--line);
+		border-radius: var(--border-radius);
+		text-align: center;
+		font-size: 14px;
+		color: var(--muted);
+	}
+
+	.sentry {
+		width: 18px;
+		height: 18px;
+		margin: 18px auto 2px;
+		border: 2px solid var(--line);
+		border-top-color: var(--green);
+		border-radius: 50%;
+		animation: spin 0.75s linear infinite;
+	}
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (max-width: 640px) {
+	.shell {
+		padding: 14px;
+	}
+}

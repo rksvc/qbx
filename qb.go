@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/http/cookiejar"
 	"net/url"
+	"time"
 
 	"github.com/Masterminds/semver"
 )
@@ -45,8 +46,9 @@ func login() bool {
 func checkAPIVersion() (bool, int) {
 	resetAPIVer := func() {
 		mu.Lock()
-		apiVer.Version = ""
-		apiVer.Supported = false
+		qb.version = ""
+		qb.supported = false
+		qb.runningTime = time.Time{}
 		mu.Unlock()
 	}
 
@@ -71,18 +73,27 @@ func checkAPIVersion() (bool, int) {
 
 	mu.Lock()
 	defer mu.Unlock()
-	apiVer.Version = string(b)
-	ver, err := semver.NewVersion(apiVer.Version)
+	qb.version = string(b)
+	ver, err := semver.NewVersion(qb.version)
 	if err != nil {
 		log.Print(err)
+		qb.supported = false
+		qb.runningTime = time.Time{}
 		return false, http.StatusOK
 	}
-	apiVer.Supported = !ver.LessThan(semver.MustParse("2.3"))
-	if !apiVer.Supported {
+
+	prevSupported := qb.supported
+	qb.supported = !ver.LessThan(semver.MustParse("2.3"))
+	if qb.supported {
+		if !prevSupported {
+			qb.runningTime = time.Now()
+		}
+		return true, http.StatusOK
+	} else {
 		log.Print("qBittorrent API >= v2.3 required")
+		qb.runningTime = time.Time{}
 		return false, http.StatusOK
 	}
-	return true, http.StatusOK
 }
 
 func clearBannedIPs() {

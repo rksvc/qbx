@@ -5,6 +5,5 @@
   "overrides": [{ "files": ["**/*.css"], "options": { "singleQuote": false, "useTabs": true } }],
   "semi": false,
   "singleQuote": true,
-  "sortImports": true,
-  "sortTailwindcss": true
+  "sortImports": true
 }

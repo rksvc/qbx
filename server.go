@@ -8,10 +8,15 @@ import (
 	"go.etcd.io/bbolt"
 )
 
-func handleAPIVersion(c *echo.Context) error {
+func handleStatus(c *echo.Context) error {
 	mu.Lock()
 	defer mu.Unlock()
-	return c.JSON(http.StatusOK, apiVer)
+	return c.JSON(http.StatusOK, map[string]any{
+		"version":      qb.version,
+		"supported":    qb.supported,
+		"running_time": qb.runningTime,
+		"startup_time": startupTime,
+	})
 }
 
 func handleStats(c *echo.Context) error {

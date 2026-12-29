@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "options": { "typeAware": true, "typeCheck": true },
+  "plugins": ["react", "import", "promise"],
+  "categories": { "suspicious": "error", "perf": "error" },
+  "rules": {
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
+    "promise/always-return": ["error", { "ignoreLastCallback": true }],
+    "react/react-in-jsx-scope": "allow"
+  }
+}

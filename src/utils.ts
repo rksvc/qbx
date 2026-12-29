@@ -1,89 +1,62 @@
 export const reasons = [
+  null,
+  { name: 'Blocked subnet', color: '#DE394B', explanation: 'Ban peers in banned subnets' },
+  { name: 'Weird client', color: '#C46103', explanation: 'Ban peers with weird client names' },
   {
-    name: 'Total',
-    total: true,
-    color: 'text-slate-500/80',
-    bg: 'bg-slate-500/80',
-    bgLighter: 'bg-slate-500/20',
-  },
-  {
-    name: 'BanInBlockedSubnet',
-    color: 'text-red-500/80',
-    bg: 'bg-red-500/80',
-    bgLighter: 'bg-red-500/20',
-    explanation: 'Ban peers in banned subnets',
-  },
-  {
-    name: 'BanWeirdClient',
-    color: 'text-orange-500/80',
-    bg: 'bg-orange-500/80',
-    bgLighter: 'bg-orange-500/20',
-    explanation: 'Ban peers with weird client names',
-  },
-  {
-    name: 'BanLeecherClient',
-    color: 'text-amber-500/80',
-    bg: 'bg-amber-500/80',
-    bgLighter: 'bg-amber-500/20',
+    name: 'Leecher client',
+    color: '#A17904',
     explanation: 'Ban peers with well-known leecher client names',
   },
   {
-    name: 'BanObsoleteClient',
-    color: 'text-yellow-500/80',
-    bg: 'bg-yellow-500/80',
-    bgLighter: 'bg-yellow-500/20',
+    name: 'Obsolete client',
+    color: '#859705',
     explanation: 'Ban peers with obsolete client names',
   },
   {
-    name: 'BanUploadedMoreThanTotalSize',
-    color: 'text-lime-500/80',
-    bg: 'bg-lime-500/80',
-    bgLighter: 'bg-lime-500/20',
+    name: 'Upload > total size',
+    color: '#079A4A',
     explanation: 'Ban peers with uploaded data more than torrent total size',
   },
   {
-    name: 'BanNoProgress',
-    color: 'text-green-500/80',
-    bg: 'bg-green-500/80',
-    bgLighter: 'bg-green-500/20',
+    name: 'No progress',
+    color: '#08877A',
     explanation: 'Ban peers with uploaded data exceeding 10 MB and no progress',
   },
+  { name: 'Shrunk progress', color: '#0D9CB8', explanation: 'Ban peers with shrunk progress' },
   {
-    name: 'BanShrunkProgress',
-    color: 'text-emerald-500/80',
-    bg: 'bg-emerald-500/80',
-    bgLighter: 'bg-emerald-500/20',
-    explanation: 'Ban peers with shrunk progress',
-  },
-  {
-    name: 'BanUploadedExcessively',
-    color: 'text-teal-500/80',
-    bg: 'bg-teal-500/80',
-    bgLighter: 'bg-teal-500/20',
+    name: 'Upload > progress',
+    color: '#0784DD',
     explanation: 'Ban peers with uploaded data more than increased progress',
   },
   {
-    name: 'BanSubnetTooManyPeersBanned',
-    color: 'text-cyan-500/80',
-    bg: 'bg-cyan-500/80',
-    bgLighter: 'bg-cyan-500/20',
+    name: 'Subnet bans > 4',
+    color: '#7268F2',
     explanation: 'Ban subnets with more than 4 banned peers',
   },
-  {
-    name: 'BanSubnetTooManyPeers',
-    color: 'text-sky-500/80',
-    bg: 'bg-sky-500/80',
-    bgLighter: 'bg-sky-500/20',
-    explanation: 'Ban subnets with more than 4 peers',
-  },
+  { name: 'Subnet peers > 4', color: '#AB51D1', explanation: 'Ban subnets with more than 4 peers' },
 ]
 
-export async function xfetch(url: string) {
+export async function xfetch<T = unknown>(url: string): Promise<T> {
   const resp = await fetch(url)
   if (!resp.ok)
     if (resp.status === 500) throw new Error(await resp.json())
     else throw new Error(`${resp.status} ${resp.statusText}`)
   return await resp.json()
+}
+
+export function fromNow(date: string) {
+  let s = ''
+  let secs = (Date.now() - new Date(date).getTime()) / 1000
+  if (secs >= 24 * 60 * 60) {
+    s += `${Math.round(secs / (24 * 60 * 60))}d`
+    secs %= 24 * 60 * 60
+  }
+  if (secs >= 60 * 60) {
+    s += `${Math.round(secs / (60 * 60))}h`
+    secs %= 60 * 60
+  }
+  if (secs >= 60 || !s) s += `${Math.round(secs / 60)}m`
+  return s
 }
 
 export function formatBytes(n: number) {
@@ -94,4 +67,8 @@ export function formatBytes(n: number) {
     i++
   }
   return `${n && n.toFixed(1)} ${units[i]}`
+}
+
+export function formatNumber(n: number) {
+  return n.toLocaleString('en-US')
 }

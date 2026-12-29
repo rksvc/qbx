@@ -1,0 +1,47 @@
+.td-time {
+	color: var(--ink);
+	font-family: var(--font-mono);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.reason-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-weight: 600;
+	color: color-mix(in srgb, var(--c) 80%, black);
+	&::before {
+		content: "";
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--c);
+	}
+}
+
+.td-upload {
+	font-size: 12px;
+	color: var(--green);
+}
+
+.td-download {
+	font-size: 12px;
+	color: var(--red);
+}
+
+.td-peer {
+	color: var(--ink);
+	font-family: var(--font-mono);
+}
+
+.client-tag {
+	display: inline-block;
+	padding: 2px 6px;
+	border-radius: 5px;
+	color: var(--ink-2);
+	background: rgb(from var(--green-bg) r g b / 70%);
+	border: 1px solid var(--line);
+	font-family: var(--font-mono);
+	font-size: 11px;
+}
