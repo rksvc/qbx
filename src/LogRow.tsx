@@ -16,7 +16,7 @@ export default function LogRow({
   return (
     <tr class={styles.row} style={{ '--c-light': color, '--c-dark': darkColor }}>
       <td class={styles.tdTime}>{new Date(date).toLocaleTimeString()}</td>
-      <td>
+      <td style={{ display: 'flex' }}>
         <span class={styles.reasonLabel} title={explanation}>
           {name}
         </span>
