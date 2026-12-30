@@ -13,7 +13,7 @@ Usage of qbx:
   -username string
         qBittorrent WebUI username
   -webui string
-        WebUI address (default ":2386")
+        WebUI address (default "127.0.0.1:2386")
 ```
 
 ## Build
